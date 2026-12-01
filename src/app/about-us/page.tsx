@@ -225,7 +225,7 @@ export default function AboutUsPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/#contact"
+                href="/contact-us"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#06122d] hover:bg-[#071d49] text-white text-sm font-bold uppercase tracking-wider px-8 py-3.5 rounded-md transition-all shadow-sm active:scale-95"
               >
                 <span>Contact Our Office</span>

@@ -298,7 +298,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       </div>
                       <div className="flex flex-col sm:flex-row items-center gap-2.5 shrink-0 w-full sm:w-auto">
                         <Link
-                          href="/#contact"
+                          href="/contact-us"
                           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#00c5d6] text-white hover:bg-[#00b0c0] shadow-sm transition-all"
                         >
                           <span>Request Document</span>

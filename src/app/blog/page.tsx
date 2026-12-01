@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    href="/#contact"
+                    href="/contact-us"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-[#06122d] text-white hover:bg-[#071d49] transition-all"
                   >
                     Speak with a Broker

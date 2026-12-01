@@ -17,15 +17,12 @@ export default function HomeNavbar() {
     { label: "Calculator", href: "/calculator" },
     { label: "Blog", href: "/blog" },
     { label: "Client Referral", href: "/client-referral" },
-    { label: "Contact Us", href: "/#contact" },
+    { label: "Contact Us", href: "/contact-us" },
   ];
 
   const isLinkActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
-    }
-    if (href === "/#contact") {
-      return false;
     }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
