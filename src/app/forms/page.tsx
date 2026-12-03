@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -18,11 +19,11 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/forms/", {
   title: "Forms – Accelerate Financial Solutions",
   description:
     "Official forms and downloads for Accelerate Financial Solutions: Credit Guide, Privacy Consent, and Application Form.",
-};
+});
 
 const formsList = [
   {

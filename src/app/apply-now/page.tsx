@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Image from "next/image";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,11 +8,11 @@ import PageHero from "@/components/shared/PageHero";
 import ExternalFormEmbed from "@/components/shared/ExternalFormEmbed";
 import { ShieldCheck, Lock, Clock, Award } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/apply-now/", {
   title: "Apply Online Now – Accelerate Financial",
   description:
     "Submit your loan application securely online. Our team compares 40+ lenders to secure competitive rates and fast approvals.",
-};
+});
 
 export default function ApplyNowPage() {
   return (

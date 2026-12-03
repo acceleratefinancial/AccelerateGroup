@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeHero from "@/components/home/HomeHero";
 import HomeServices from "@/components/home/HomeServices";
@@ -11,11 +12,11 @@ import HomeTeam from "@/components/home/HomeTeam";
 import HomeContact from "@/components/home/HomeContact";
 import HomeFooter from "@/components/home/HomeFooter";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/", {
   title: "Accelerate Financial – Smart Finance Solutions For Your Future",
   description:
     "Tailored mortgage, vehicle, and business loans with competitive rates and expert advice to reach your goals faster.",
-};
+});
 
 export default function HomePage() {
   return (

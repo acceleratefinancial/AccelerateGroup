@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOpenGraph } from "@/lib/seo";
 import Script from "next/script";
 import { Poppins, Lato, Open_Sans } from "next/font/google";
 import "./globals.css";
@@ -35,13 +36,7 @@ export const metadata: Metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
   },
-  openGraph: {
-    title: "Accelerate Financial – Smart Finance Solutions For Your Future",
-    description:
-      "Tailored mortgage, vehicle, and business loans with competitive rates and expert advice to reach your goals faster.",
-    url: "/",
-    images: ["/images/busy-working-cafe-slider.jpg"],
-  },
+  openGraph: defaultOpenGraph,
   verification: {
     google: "82mJCJCKvrJz-xs_BfF3cg14mg7fe27ObB2AA7NOx2s",
   },
