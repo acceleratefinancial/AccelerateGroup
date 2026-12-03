@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -8,11 +9,11 @@ import BlogFilterList from "@/components/blog/BlogFilterList";
 import { getAllBlogPosts, getAllCategories } from "@/data/blogPosts";
 import { Calculator, ArrowRight, PhoneCall, Sparkles, BookOpen } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/blog/", {
   title: "Financial Knowledge & Library | Accelerate Financial Solutions",
   description:
     "Expert articles and practical insights on commercial asset finance, home loan refinancing, electric vehicle novated leasing, and business equipment loans from our Beverley, South Australia brokerage team.",
-};
+});
 
 // Set to false now that new 2026 articles have arrived
 const HIDE_OLD_POSTS = false;

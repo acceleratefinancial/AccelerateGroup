@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/shared/PageHero";
@@ -8,11 +9,11 @@ import HomeReviews from "@/components/home/HomeReviews";
 import ReferralForm from "@/components/referral/ReferralForm";
 import { PhoneCall, Mail, ArrowRight, Gift } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/client-referral/", {
   title: "Easy Referral – Accelerate Financial",
   description:
     "Introduce friends, family, or colleagues to Accelerate Financial. Our way of saying thanks with exceptional lending outcomes and referral rewards.",
-};
+});
 
 const referralSteps = [
   {

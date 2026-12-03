@@ -1,16 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/shared/PageHero";
 import CalculatorWidget from "@/components/shared/CalculatorWidget";
 import { HelpCircle, CheckCircle2, Shield } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/calculator/", {
   title: "Financial Calculators – Accelerate Financial",
   description:
     "Interactive loan repayment and borrowing capacity calculators to help you plan your finance options with confidence.",
-};
+});
 
 export default function CalculatorPage() {
   return (

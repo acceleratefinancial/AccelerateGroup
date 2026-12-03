@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -10,11 +11,11 @@ import FlipServiceCard from "@/components/shared/FlipServiceCard";
 import { servicesRow1, servicesRow2 } from "@/data/servicesData";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/services/", {
   title: "Our Loan Services – Accelerate Financial Solutions",
   description:
     "Compare loans across 40+ lenders with Accelerate Financial Solutions in Adelaide. Expert brokers for Personal Loans, Business Loans, Salary Packaging, Car Buying & Home Loans.",
-};
+});
 
 const serviceDetails = [
   {

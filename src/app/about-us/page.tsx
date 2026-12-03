@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -18,11 +19,11 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/about-us/", {
   title: "About Us – Accelerate Financial Solutions",
   description:
     "Proudly South Australian owned and operated since 2006. Meet Accelerate Financial Solutions—your trusted, multi-award-nominated finance brokers in Adelaide.",
-};
+});
 
 const whyChoosePillars = [
   {

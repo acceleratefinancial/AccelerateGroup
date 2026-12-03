@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { siteOrigin } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -49,9 +50,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
+    alternates: { canonical: new URL(`/blog/${post.slug}/`, siteOrigin).toString() },
     title: `${post.title} | Accelerate Financial Solutions`,
     description: post.excerpt,
     openGraph: {
+      url: new URL(`/blog/${post.slug}/`, siteOrigin).toString(),
       title: post.title,
       description: post.excerpt,
       type: "article",

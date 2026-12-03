@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,11 +8,11 @@ import PageHero from "@/components/shared/PageHero";
 import HomeContact from "@/components/home/HomeContact";
 import { ArrowRight, Calculator, MapPin, PhoneCall } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageSeo("/contact-us/", {
   title: "Contact Us – Accelerate Financial Solutions",
   description:
     "Contact Accelerate Financial Solutions in Beverley, South Australia. Call (08) 8348 1000, email approvals@acceleratefinancial.com.au, or send our finance brokers a message online.",
-};
+});
 
 export default function ContactUsPage() {
   return (
