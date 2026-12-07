@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { MapPin, Phone, Mail, CheckCircle2 } from "lucide-react";
+import RecaptchaBox from "@/components/shared/RecaptchaBox";
+import { submitToCloudCannon } from "@/lib/cloudcannonForm";
 
 export default function HomeContact() {
   const [formData, setFormData] = useState({
@@ -12,10 +14,39 @@ export default function HomeContact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetKey, setRecaptchaResetKey] = useState(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+    setIsSubmitting(true);
+
+    const result = await submitToCloudCannon(
+      {
+        _to: "approvals@acceleratefinancial.com.au",
+        _subject: `New Contact Enquiry${formData.subject ? ` – ${formData.subject}` : ""} (Accelerate Financial)`,
+        form_source: "Contact Us Form",
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject || "General enquiry",
+        comments: formData.message,
+      },
+      recaptchaToken
+    );
+
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setErrorMessage(result.error || "Unable to send message.");
+      setRecaptchaResetKey((k) => k + 1);
+      return;
+    }
+
     setSubmitted(true);
+    setRecaptchaToken(null);
   };
 
   return (
@@ -184,12 +215,27 @@ export default function HomeContact() {
                   />
                 </div>
 
+                <RecaptchaBox
+                  onVerify={(token) => {
+                    setRecaptchaToken(token);
+                    if (token) setErrorMessage(null);
+                  }}
+                  resetKey={recaptchaResetKey}
+                />
+
+                {errorMessage && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-xs sm:text-sm font-medium">
+                    {errorMessage}
+                  </div>
+                )}
+
                 <div>
                   <button
                     type="submit"
-                    className="px-7 py-3 rounded-md bg-[#00c5d6] hover:bg-[#00b0c0] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="px-7 py-3 rounded-md bg-[#00c5d6] hover:bg-[#00b0c0] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer"
                   >
-                    Send Message
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </button>
                 </div>
               </form>

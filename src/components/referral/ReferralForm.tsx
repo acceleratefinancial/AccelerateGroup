@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send, ArrowRight, ShieldCheck } from "lucide-react";
+import RecaptchaBox from "@/components/shared/RecaptchaBox";
+import { submitToCloudCannon } from "@/lib/cloudcannonForm";
 
 export default function ReferralForm() {
   const [formData, setFormData] = useState({
@@ -17,14 +19,42 @@ export default function ReferralForm() {
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetKey, setRecaptchaResetKey] = useState(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
+
+    const result = await submitToCloudCannon(
+      {
+        _to: "approvals@acceleratefinancial.com.au",
+        _subject: `New Client Referral – ${formData.referralName} (Referred by ${formData.yourName})`,
+        form_source: "Client Referral Form",
+        name: formData.yourName,
+        mobile: formData.yourPhone,
+        email: formData.yourEmail,
+        referred: formData.referralName,
+        "referred-contact": formData.referralPhone,
+        "referred-email": formData.referralEmail,
+        "loan-type": formData.loanType,
+        notes: formData.notes,
+      },
+      recaptchaToken
+    );
+
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setErrorMessage(result.error || "Unable to submit referral.");
+      setRecaptchaResetKey((k) => k + 1);
+      return;
+    }
+
+    setSubmitted(true);
+    setRecaptchaToken(null);
   };
 
   if (submitted) {
@@ -177,6 +207,20 @@ export default function ReferralForm() {
           />
         </div>
       </div>
+
+      <RecaptchaBox
+        onVerify={(token) => {
+          setRecaptchaToken(token);
+          if (token) setErrorMessage(null);
+        }}
+        resetKey={recaptchaResetKey}
+      />
+
+      {errorMessage && (
+        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-xs sm:text-sm font-medium">
+          {errorMessage}
+        </div>
+      )}
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
         <div className="flex items-center gap-2 text-xs text-slate-500">
