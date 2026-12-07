@@ -398,18 +398,6 @@ export default function PrivacyPolicyPage() {
                     </li>
                     <li>
                       <a
-                        href="/compliments-concerns"
-                        className="flex items-center justify-between text-slate-700 hover:text-[#00c5d6] transition-colors font-medium group"
-                      >
-                        <span className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-[#00c5d6]" />
-                          Compliments &amp; Concerns
-                        </span>
-                        <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </a>
-                    </li>
-                    <li>
-                      <a
                         href="https://acceleratefinancial.com.au/Forms/Privacy-Consent.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
