@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import RecaptchaBox from "@/components/shared/RecaptchaBox";
+import { submitToCloudCannon } from "@/lib/cloudcannonForm";
 
 export default function CalculatorWidget() {
   // Calculator State
@@ -40,6 +42,8 @@ export default function CalculatorWidget() {
 
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetKey, setRecaptchaResetKey] = useState(0);
 
   const widgetTopRef = useRef<HTMLDivElement>(null);
 
@@ -107,7 +111,7 @@ export default function CalculatorWidget() {
   };
 
   // Quote Form Submission
-  const handleSubmitQuote = (e: React.FormEvent) => {
+  const handleSubmitQuote = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -141,12 +145,43 @@ export default function CalculatorWidget() {
 
     setIsSubmitting(true);
 
-    // Simulate fast submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setView("success");
-      widgetTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 600);
+    const result = await submitToCloudCannon(
+      {
+        _to: "approvals@acceleratefinancial.com.au",
+        _subject: `New Calculator Quote Request – ${cleanFirst} ${cleanLast} ($${loanAmount.toLocaleString()})`,
+        form_source: "Repayments Calculator Quote Form",
+        name: `${cleanFirst} ${cleanLast}`,
+        mobile: cleanMobile,
+        email: cleanEmail,
+        postcode: cleanPostcode,
+        asset_type: assetType,
+        buying_from: buyingFrom,
+        asset_condition: assetCondition,
+        employment_status: employmentStatus,
+        residency_status: residencyStatus,
+        credit_history: creditHistory,
+        loan_amount: `$${loanAmount.toLocaleString()}`,
+        deposit: `$${deposit.toLocaleString()}`,
+        net_finance: `$${calculation.netFinance.toLocaleString()}`,
+        term_years: `${termYears} years`,
+        interest_rate: `${interestRate}% p.a.`,
+        repayment_frequency: frequency,
+        estimated_repayment: `$${calculation.payment.toLocaleString()} / ${frequencyLabel}`,
+      },
+      recaptchaToken
+    );
+
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setFormError(result.error || "Unable to submit quote request.");
+      setRecaptchaResetKey((k) => k + 1);
+      return;
+    }
+
+    setRecaptchaToken(null);
+    setView("success");
+    widgetTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -751,6 +786,14 @@ export default function CalculatorWidget() {
                 </div>
               </div>
             </div>
+
+            <RecaptchaBox
+              onVerify={(token) => {
+                setRecaptchaToken(token);
+                if (token) setFormError(null);
+              }}
+              resetKey={recaptchaResetKey}
+            />
 
             {/* Form Error Banner */}
             {formError && (

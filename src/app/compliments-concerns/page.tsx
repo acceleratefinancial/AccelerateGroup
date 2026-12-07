@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/shared/PageHero";
+import RecaptchaBox from "@/components/shared/RecaptchaBox";
+import { submitToCloudCannon } from "@/lib/cloudcannonForm";
 import SectionEyebrow from "@/components/shared/SectionEyebrow";
 import {
   Heart,
@@ -31,10 +33,42 @@ export default function ComplimentsConcernsPage() {
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [recaptchaResetKey, setRecaptchaResetKey] = useState(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+    setIsSubmitting(true);
+
+    const result = await submitToCloudCannon(
+      {
+        _to: "approvals@acceleratefinancial.com.au",
+        _subject: `${feedbackType === "compliment" ? "Client Compliment" : "Client Concern"} – ${formData.entity}`,
+        form_source: "Compliments & Concerns Form",
+        feedback_type: feedbackType === "compliment" ? "Compliment" : "Concern / Complaint",
+        business_entity: formData.entity,
+        name: formData.name,
+        mobile: formData.phone,
+        email: formData.email,
+        broker_name: formData.brokerName || "Not specified",
+        comments: formData.message,
+      },
+      recaptchaToken
+    );
+
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setErrorMessage(result.error || "Unable to submit feedback.");
+      setRecaptchaResetKey((k) => k + 1);
+      return;
+    }
+
     setIsSubmitted(true);
+    setRecaptchaToken(null);
   };
 
   return (
@@ -507,13 +541,32 @@ export default function ComplimentsConcernsPage() {
                         />
                       </div>
 
+                      <RecaptchaBox
+                        onVerify={(token) => {
+                          setRecaptchaToken(token);
+                          if (token) setErrorMessage(null);
+                        }}
+                        resetKey={recaptchaResetKey}
+                      />
+
+                      {errorMessage && (
+                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium">
+                          {errorMessage}
+                        </div>
+                      )}
+
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm bg-[#00c5d6] text-white hover:bg-[#00b0c0] shadow-sm transition-all cursor-pointer active:scale-95"
+                        disabled={isSubmitting}
+                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm bg-[#00c5d6] text-white hover:bg-[#00b0c0] disabled:opacity-60 shadow-sm transition-all cursor-pointer active:scale-95"
                       >
                         <Send className="w-4 h-4" />
                         <span>
-                          {feedbackType === "compliment" ? "Submit Compliment" : "Submit Complaint"}
+                          {isSubmitting
+                            ? "Sending..."
+                            : feedbackType === "compliment"
+                            ? "Submit Compliment"
+                            : "Submit Complaint"}
                         </span>
                       </button>
                     </form>
