@@ -145,28 +145,24 @@ export default function CalculatorWidget() {
 
     setIsSubmitting(true);
 
+    const quoteSummary = [
+      `Quote enquiry submitted via the Accelerate Financial Repayments Calculator.`,
+      `Asset: ${assetType} (${assetCondition}, buying from ${buyingFrom})`,
+      `Loan Amount: AUD ${loanAmount.toLocaleString()} | Deposit: AUD ${deposit.toLocaleString()} | Net Finance: AUD ${calculation.netFinance.toLocaleString()}`,
+      `Term: ${termYears} years | Indicative Rate: ${interestRate}% p.a. | Frequency: ${frequency}`,
+      `Estimated Repayment: AUD ${calculation.payment.toLocaleString()} per ${frequencyLabel}`,
+      `Applicant Profile: ${employmentStatus}, ${residencyStatus}, ${creditHistory}`,
+    ].join("\n");
+
     const result = await submitToCloudCannon(
       {
-        _to: "approvals@acceleratefinancial.com.au",
-        _subject: `New Calculator Quote Request – ${cleanFirst} ${cleanLast} ($${loanAmount.toLocaleString()})`,
-        form_source: "Repayments Calculator Quote Form",
+        _subject: `New Quote Enquiry – ${cleanFirst} ${cleanLast}`,
+        form_source: "Repayments Calculator",
         name: `${cleanFirst} ${cleanLast}`,
         mobile: cleanMobile,
         email: cleanEmail,
         postcode: cleanPostcode,
-        asset_type: assetType,
-        buying_from: buyingFrom,
-        asset_condition: assetCondition,
-        employment_status: employmentStatus,
-        residency_status: residencyStatus,
-        credit_history: creditHistory,
-        loan_amount: `$${loanAmount.toLocaleString()}`,
-        deposit: `$${deposit.toLocaleString()}`,
-        net_finance: `$${calculation.netFinance.toLocaleString()}`,
-        term_years: `${termYears} years`,
-        interest_rate: `${interestRate}% p.a.`,
-        repayment_frequency: frequency,
-        estimated_repayment: `$${calculation.payment.toLocaleString()} / ${frequencyLabel}`,
+        comments: quoteSummary,
       },
       recaptchaToken
     );
