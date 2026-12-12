@@ -25,92 +25,92 @@ const tabContent = [
 
 const happySnaps = [
   {
-    src: "/images/home/happy-snap-1.jpg",
+    src: "/images/home/happy-snap-1.webp",
     alt: "Excited client celebrating new vehicle delivery at Accelerate Financial",
     caption: "Pure excitement!",
   },
   {
-    src: "/images/home/happy-snap-2.jpg",
+    src: "/images/home/happy-snap-2.webp",
     alt: "Smiling family with their two young daughters receiving their new vehicle",
     caption: "Family-ready!",
   },
   {
-    src: "/images/home/happy-snap-3.jpg",
+    src: "/images/home/happy-snap-3.webp",
     alt: "Dave Manou with client celebrating new commercial 4x4 ute handover",
     caption: "Work-ready!",
   },
   {
-    src: "/images/home/happy-snap-4.jpg",
+    src: "/images/home/happy-snap-4.webp",
     alt: "Delighted client with new luxury SUV and gold delivery bow",
     caption: "Stunning new vehicle delivery!",
   },
   {
-    src: "/images/home/happy-snap-5.jpg",
+    src: "/images/home/happy-snap-5.webp",
     alt: "Proud client celebrating new red vehicle delivery in showroom",
     caption: "Keys handed over!",
   },
   {
-    src: "/images/home/happy-snap-6.jpg",
+    src: "/images/home/happy-snap-6.webp",
     alt: "Young client and Andrew Hoppy Hopkins celebrating new 4WD handover",
     caption: "New 4WD handover!",
   },
   {
-    src: "/images/home/happy-snap-7.jpg",
+    src: "/images/home/happy-snap-7.webp",
     alt: "Couple and broker with new white SUV in modern delivery studio",
     caption: "Showroom perfection!",
   },
   {
-    src: "/images/home/happy-snap-8.jpg",
+    src: "/images/home/happy-snap-8.webp",
     alt: "Clients with new blue vehicle delivery outside Accelerate Financial office",
     caption: "Handover day at our office!",
   },
   {
-    src: "/images/home/happy-snap-9.jpg",
+    src: "/images/home/happy-snap-9.webp",
     alt: "Client celebrating with arms raised next to new metallic red vehicle",
     caption: "All smiles!",
   },
   {
-    src: "/images/home/happy-snap-10.jpg",
+    src: "/images/home/happy-snap-10.webp",
     alt: "Smiling couple with Andrew Hoppy Hopkins next to new white vehicle",
     caption: "New car day!",
   },
   {
-    src: "/images/home/happy-snap-11.jpg",
+    src: "/images/home/happy-snap-11.webp",
     alt: "Delighted couple holding car keys next to new vehicle in showroom",
     caption: "Keys in hand!",
   },
   {
-    src: "/images/home/happy-snap-12.jpg",
+    src: "/images/home/happy-snap-12.webp",
     alt: "Client smiling with Andrew Hoppy Hopkins in front of Accelerate office",
     caption: "Another happy driver!",
   },
   {
-    src: "/images/home/happy-snap-13.jpg",
+    src: "/images/home/happy-snap-13.webp",
     alt: "Family celebrating new vehicle delivery with Andrew Hoppy Hopkins",
     caption: "A proud family moment!",
   },
   {
-    src: "/images/home/happy-snap-14.jpg",
+    src: "/images/home/happy-snap-14.webp",
     alt: "Andrew Hoppy Hopkins celebrating with clients and community partners",
     caption: "Proud community connections!",
   },
   {
-    src: "/images/home/happy-snap-15.jpg",
+    src: "/images/home/happy-snap-15.webp",
     alt: "Couple standing proudly next to their new vehicle on delivery day",
     caption: "Ready for the road!",
   },
   {
-    src: "/images/home/happy-snap-16.jpg",
+    src: "/images/home/happy-snap-16.webp",
     alt: "Couple with brand new Isuzu ute and red bow in delivery bay",
     caption: "Brand new ute delivery!",
   },
   {
-    src: "/images/home/happy-snap-17.jpg",
+    src: "/images/home/happy-snap-17.webp",
     alt: "Festive celebration and vehicle delivery at Accelerate Financial",
     caption: "Spreading holiday cheer!",
   },
   {
-    src: "/images/home/happy-snap-18.jpg",
+    src: "/images/home/happy-snap-18.webp",
     alt: "Young couple celebrating new vehicle delivery with Andrew Hoppy Hopkins",
     caption: "Thrilled clients celebrating!",
   },
@@ -212,6 +212,10 @@ export default function HomeWhyChooseUs() {
                   opacityStyle = "opacity-80";
                 }
 
+                if (offset > 3 && offset < happySnaps.length - 1) {
+                  return null;
+                }
+
                 return (
                   <div
                     key={snap.src}
@@ -228,7 +232,6 @@ export default function HomeWhyChooseUs() {
                         fill
                         className="object-contain p-1"
                         sizes="(max-width: 640px) 90vw, 440px"
-                        priority={index === 0}
                       />
                       {offset === 0 && (
                         <div className="absolute top-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1">

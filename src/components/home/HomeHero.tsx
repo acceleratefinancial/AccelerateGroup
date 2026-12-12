@@ -44,7 +44,7 @@ export default function HomeHero() {
           <div className="lg:col-span-6 relative h-[360px] sm:h-[460px] lg:h-[560px] w-full flex items-center justify-center lg:justify-end">
             <div className="relative w-full h-full max-h-[540px] overflow-hidden rounded-2xl lg:rounded-none">
               <Image
-                src="/images/home/hero-family.png"
+                src="/images/home/hero-family.webp"
                 alt="Accelerate Financial Solutions - Happy Family"
                 fill
                 priority

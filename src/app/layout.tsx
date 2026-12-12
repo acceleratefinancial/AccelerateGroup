@@ -1,27 +1,13 @@
 import type { Metadata } from "next";
 import { defaultOpenGraph } from "@/lib/seo";
 import Script from "next/script";
-import { Poppins, Lato, Open_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
 const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-const lato = Lato({
-  weight: ["300", "400", "700", "900"],
-  subsets: ["latin"],
-  variable: "--font-lato",
-  display: "swap",
-});
-
-const openSans = Open_Sans({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -50,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${lato.variable} ${openSans.variable} scroll-smooth`}
+      className={`${poppins.variable} scroll-smooth`}
     >
       <head />
       <body className="min-h-screen flex flex-col font-sans text-[#333333] bg-white antialiased">

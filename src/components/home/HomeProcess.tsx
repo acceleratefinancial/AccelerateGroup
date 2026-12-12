@@ -71,7 +71,6 @@ export default function HomeProcess() {
                   width={260}
                   height={192}
                   className="w-full h-auto object-contain mx-auto select-none pointer-events-none"
-                  priority
                 />
               </div>
 
