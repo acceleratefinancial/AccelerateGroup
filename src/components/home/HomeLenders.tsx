@@ -41,7 +41,6 @@ export default function HomeLenders() {
                 width={lender.width}
                 height={lender.height}
                 loading="eager"
-                priority={index < 12}
                 className="max-h-7 sm:max-h-11 w-auto object-contain"
               />
             </div>

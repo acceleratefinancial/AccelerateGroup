@@ -15,7 +15,7 @@ export default function HomeFooter() {
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block relative w-[220px] h-[52px]">
               <Image
-                src="/images/home/footer-logo.png"
+                src="/images/home/footer-logo.webp"
                 alt="Accelerate Financial"
                 fill
                 className="object-contain object-left"
@@ -164,7 +164,7 @@ export default function HomeFooter() {
             >
               <div className="relative aspect-[5/4] w-full">
                 <Image
-                  src="/images/home/footer-map.png"
+                  src="/images/home/footer-map.webp"
                   alt="Accelerate Head Office Map Location"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -230,7 +230,7 @@ export default function HomeFooter() {
               href="/privacy-policy"
               className="hover:text-[#00c5d6] transition-colors"
             >
-              Privacy Policy
+              Privacy Policies
             </Link>
           </div>
         </div>

@@ -24,7 +24,7 @@ export const servicesRow1: ServiceCardData[] = [
       "Transparent terms with no hidden fees",
       "Fast turnaround times and dedicated broker support",
     ],
-    image: "/images/home/service-personal-new.png",
+    image: "/images/home/service-personal-new.webp",
     href: "/services#personal-details",
   },
   {
@@ -40,7 +40,7 @@ export const servicesRow1: ServiceCardData[] = [
       "Commercial property purchase and development loans",
       "Custom structuring aligned with your business cash cycle",
     ],
-    image: "/images/home/service-business-new.png",
+    image: "/images/home/service-business-new.webp",
     href: "/services#business-details",
   },
 ];
@@ -59,7 +59,7 @@ export const servicesRow2: ServiceCardData[] = [
       "Comprehensive fleet discount access",
       "Simple employer-friendly administration",
     ],
-    image: "/images/home/service-salary-new.png",
+    image: "/images/home/service-salary-new.webp",
     href: "/services#salary-details",
   },
   {
@@ -75,7 +75,7 @@ export const servicesRow2: ServiceCardData[] = [
       "Flexible consumer and commercial vehicle loan options",
       "Trade-in assistance and end to end service",
     ],
-    image: "/images/home/service-car.png",
+    image: "/images/home/service-car.webp",
     href: "/services#car-details",
   },
   {
@@ -91,7 +91,7 @@ export const servicesRow2: ServiceCardData[] = [
       "Property investment structuring and portfolio review",
       "Comparison across major banks and specialist non-bank lenders",
     ],
-    image: "/images/home/service-home.png",
+    image: "/images/home/service-home.webp",
     href: "/services#home-details",
   },
 ];
