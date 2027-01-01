@@ -7,12 +7,8 @@ import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/shared/PageHero";
 import SectionEyebrow from "@/components/shared/SectionEyebrow";
 import {
-  FileText,
-  Download,
   ArrowRight,
   ShieldCheck,
-  FileSpreadsheet,
-  CheckCircle2,
   Mail,
   Phone,
   MapPin,
@@ -20,55 +16,10 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = withPageSeo("/forms/", {
-  title: "Forms – Accelerate Financial Solutions",
+  title: "Application Documents – Accelerate Financial Solutions",
   description:
-    "Official forms and downloads for Accelerate Financial Solutions: Credit Guide, Privacy Consent, and Application Form.",
+    "Find out how to receive your Credit Guide and Privacy Consent, start an online application, or contact Accelerate Financial Solutions about application documents.",
 });
-
-const formsList = [
-  {
-    title: "Credit Guide",
-    filename: "Credit-Guide.pdf",
-    url: "https://acceleratefinancial.com.au/Forms/Credit-Guide.pdf",
-    tag: "Statutory Disclosure",
-    icon: ShieldCheck,
-    description:
-      "Essential information regarding our credit services, Australian Credit Licence obligations, fee structures, broker commissions, and dispute resolution procedures with the Australian Financial Complaints Authority (AFCA).",
-    highlights: [
-      "Australian Credit Licence details",
-      "Broker duties & fee structure",
-      "Internal & AFCA dispute procedures",
-    ],
-  },
-  {
-    title: "Privacy Consent",
-    filename: "Privacy-Consent.pdf",
-    url: "https://acceleratefinancial.com.au/Forms/Privacy-Consent.pdf",
-    tag: "Privacy & Authorisation",
-    icon: FileText,
-    description:
-      "Statutory privacy disclosure and consent authorisation allowing Accelerate Financial Solutions to collect, verify, and exchange your financial information with our panel of 40+ Australian lenders and credit reporting bodies.",
-    highlights: [
-      "Credit reporting body authorisation",
-      "Lender panel data exchange",
-      "Privacy Act 1988 compliance",
-    ],
-  },
-  {
-    title: "Application Form",
-    filename: "Personal-Living-Exp.pdf",
-    url: "https://acceleratefinancial.com.au/Forms/Personal-Living-Exp.pdf",
-    tag: "Loan Application",
-    icon: FileSpreadsheet,
-    description:
-      "Standard paper loan application and personal living expenses schedule required by lenders for comprehensive borrowing capacity calculations, affordability checks, and responsible lending assessment.",
-    highlights: [
-      "Personal & employment details",
-      "Household living expenses schedule",
-      "Assets & liabilities declaration",
-    ],
-  },
-];
 
 export default function FormsPage() {
   return (
@@ -78,85 +29,36 @@ export default function FormsPage() {
       <main className="flex-1">
         {/* Page Hero */}
         <PageHero
-          title="Forms"
-          eyebrow="Official Documentation & Downloads"
-          description="Access and download our official Credit Guide, Privacy Consent, and Application Form. Please contact our team if you need any additional information."
+          title="Application Documents"
+          eyebrow="Application Information"
+          description="Find out how application documents are provided and how to contact our team for help with your next steps."
           breadcrumbs={[
             { label: "Home", href: "/" },
-            { label: "Forms" },
+            { label: "Application Documents" },
           ]}
         />
 
-        {/* 3 Core Forms Section */}
+        {/* Application Document Information */}
         <section className="py-16 lg:py-24 bg-white">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="text-center max-w-2xl mx-auto">
               <SectionEyebrow text="Documentation" />
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#06122d] leading-tight mb-3">
-                Official Brokerage Forms
+                Receiving Your Application Documents
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                Download the 3 official compliance and application forms below.
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                Our team provides the Credit Guide and Privacy Consent when we first email you about your finance enquiry. These documents form part of the process when proceeding to an application.
               </p>
-            </div>
-
-            {/* 3-Column Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {formsList.map((form) => {
-                const Icon = form.icon;
-                return (
-                  <div
-                    key={form.title}
-                    className="group bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:border-[#00c5d6]/50 relative"
-                  >
-                    <div>
-                      {/* Top Header */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="w-14 h-14 rounded-2xl bg-[#e6fafc] text-[#00c5d6] flex items-center justify-center group-hover:scale-105 transition-transform">
-                          <Icon className="w-7 h-7" />
-                        </div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full border border-slate-200/60">
-                          {form.tag}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl font-extrabold text-[#06122d] mb-3 group-hover:text-[#0082ca] transition-colors">
-                        {form.title}
-                      </h3>
-
-                      <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                        {form.description}
-                      </p>
-
-                      {/* Highlights */}
-                      <div className="space-y-2.5 mb-8 pt-4 border-t border-slate-100">
-                        {form.highlights.map((item, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                            <CheckCircle2 className="w-4 h-4 text-[#00c5d6] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Action */}
-                    <div>
-                      <a
-                        href={form.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 w-full h-12 px-5 rounded-xl font-bold text-sm bg-[#00c5d6] hover:bg-[#00b0c0] text-white shadow-sm hover:shadow-md transition-all duration-200 active:scale-98 whitespace-nowrap"
-                      >
-                        <Download className="w-4 h-4 shrink-0" />
-                        <span>Download PDF</span>
-                      </a>
-                      <p className="text-[11px] text-center text-slate-400 mt-2">
-                        PDF Document • Direct download
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                If you need these documents or help with application information, contact our team. Your broker will explain which documents are needed and how to provide them.
+              </p>
+              <Link
+                href="/contact-us/"
+                className="inline-flex items-center gap-2 text-[#0082ca] hover:text-[#00c5d6] font-bold"
+              >
+                Contact Our Team
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -171,13 +73,13 @@ export default function FormsPage() {
                 <div className="max-w-xl">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#00c5d6]/20 text-[#00c5d6] mb-3">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Prefer to Apply Online?
+                    Start Your Application
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
                     Digital Loan Application
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Instead of filling out a paper form, apply securely online in about 5 minutes with bank-level encryption and no upfront impact on your credit score.
+                    You can start your application online. Contact our team if you would like help before proceeding.
                   </p>
                 </div>
 
@@ -208,12 +110,12 @@ export default function FormsPage() {
         <section className="py-16 bg-white border-t border-slate-200">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto text-center">
-              <SectionEyebrow text="How to Submit" />
+              <SectionEyebrow text="Document Support" />
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#06122d] mb-4">
-                Submitting Completed Forms
+                Questions About Your Documents?
               </h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
-                Completed and signed forms, along with any supporting documentation (payslips, bank statements, identification), can be sent directly to our processing team:
+                For questions about your application documents, contact our team using the details below. Follow your broker&apos;s instructions when providing completed documents or supporting information.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-8">
