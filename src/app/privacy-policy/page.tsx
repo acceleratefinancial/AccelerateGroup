@@ -10,7 +10,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ExternalLink,
   ChevronRight,
   Calendar,
 } from "lucide-react";
@@ -692,7 +691,7 @@ export default function PrivacyPolicyPage() {
       {/* Related Documents Widget */}
       <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
         <h4 className="text-base font-bold text-[#06122d] mb-4 pb-2 border-b border-slate-200">
-          Related Compliance Links
+          Application Document Information
         </h4>
         <ul className="space-y-3 text-sm">
           <li>
@@ -702,21 +701,7 @@ export default function PrivacyPolicyPage() {
             >
               <span className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#00c5d6]" />
-                Forms &amp; Documents
-              </span>
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://acceleratefinancial.com.au/Forms/Privacy-Consent.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between text-slate-700 hover:text-[#00c5d6] transition-colors font-medium group"
-            >
-              <span className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-[#00c5d6]" />
-                Privacy Consent (PDF)
+                Application Documents
               </span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
